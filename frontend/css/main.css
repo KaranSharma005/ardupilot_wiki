@@ -84,6 +84,83 @@ html {
 .text-justify {
   text-align: justify;
 }
+
+/* ==========================================================================
+   Site footer
+   ========================================================================== */
+
+.site-footer {
+    --footer-accent: #2980b9; /* matches the theme-color meta tag */
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.95rem;
+    border-top: 3px solid var(--footer-accent);
+}
+
+.site-footer a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    transition: color 0.15s ease-in-out;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.footer-logo {
+    max-height: 60px;
+    height: auto;
+}
+
+.footer-text {
+    max-width: 26rem;
+}
+
+.footer-heading {
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.footer-links li + li {
+    margin-top: 0.5rem;
+}
+
+.footer-social .list-inline-item:not(:last-child) {
+    margin-right: 0.35rem;
+}
+
+.footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.08);
+    font-size: 1.05rem;
+    transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+}
+
+.footer-social a:hover,
+.footer-social a:focus-visible {
+    background-color: var(--footer-accent);
+    text-decoration: none;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(0, 0, 0, 0.2);
+    font-size: 0.875rem;
+}
+
+.footer-bottom .footer-top-link {
+    white-space: nowrap;
+}
 /* Make dropdown menu appear on hover */
 /* .navbar-nav li:hover .dropdown-menu {
     display: block;
