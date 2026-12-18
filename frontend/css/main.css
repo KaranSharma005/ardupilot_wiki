@@ -86,31 +86,179 @@ html {
 }
 
 /* ==========================================================================
+   Theme accent, shared by the navbar and footer
+   ========================================================================== */
+
+:root {
+    --ap-accent: #2980b9;       /* matches the theme-color meta tag */
+    --ap-accent-light: #5dade2; /* readable on the dark navbar/footer */
+    --ap-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth; /* "Back to top" glides instead of jumping */
+    }
+}
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
+
+header.sticky-top {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+header .navbar {
+    border-bottom: 3px solid var(--ap-accent); /* mirrors the footer's top edge */
+}
+
+/* breathing room around the logo, so it doesn't hug the edge of the bar */
+.navbar-brand {
+    margin: 0.35rem 0 0.35rem 0.5rem;
+}
+
+@media (min-width: 992px) {
+    .navbar-brand {
+        margin-left: 1.25rem;
+    }
+}
+
+.navbar-brand img {
+    transition: transform 0.25s var(--ap-ease), filter 0.25s var(--ap-ease);
+}
+
+.navbar-brand:hover img,
+.navbar-brand:focus-visible img {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 6px rgba(93, 173, 226, 0.45));
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    position: relative;
+    transition: color 0.2s var(--ap-ease);
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link:focus-visible,
+.navbar-dark .navbar-nav .nav-link.show {
+    color: #fff;
+}
+
+/* Desktop: an accent underline grows out from the centre of the link.
+   ::before is used because Bootstrap already draws the dropdown caret
+   with ::after. */
+@media (min-width: 992px) {
+    .navbar-dark .navbar-nav .nav-link::before {
+        content: "";
+        position: absolute;
+        left: var(--bs-navbar-nav-link-padding-x);
+        right: var(--bs-navbar-nav-link-padding-x);
+        bottom: 0.15rem;
+        height: 2px;
+        border-radius: 2px;
+        background-color: var(--ap-accent-light);
+        transform: scaleX(0);
+        transition: transform 0.25s var(--ap-ease);
+    }
+
+    .navbar-dark .navbar-nav .nav-link:hover::before,
+    .navbar-dark .navbar-nav .nav-link:focus-visible::before,
+    .navbar-dark .navbar-nav .nav-link.show::before,
+    .navbar-dark .navbar-nav .nav-link.active::before {
+        transform: scaleX(1);
+    }
+}
+
+/* Mobile (collapsed menu): links slide in slightly with an accent bar. */
+@media (max-width: 991.98px) {
+    .navbar-dark .navbar-nav .nav-link {
+        padding-left: 0.75rem;
+        border-left: 3px solid transparent;
+        transition: color 0.2s var(--ap-ease), border-color 0.2s var(--ap-ease),
+                    padding-left 0.2s var(--ap-ease);
+    }
+
+    .navbar-dark .navbar-nav .nav-link:hover,
+    .navbar-dark .navbar-nav .nav-link:focus-visible,
+    .navbar-dark .navbar-nav .nav-link.active {
+        border-left-color: var(--ap-accent-light);
+        padding-left: 1rem;
+    }
+}
+
+/* Dropdown menus: fade and drop in, items highlight with an accent bar. */
+.navbar .dropdown-menu {
+    border-top: 3px solid var(--ap-accent);
+    box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.25);
+    padding: 0.4rem 0;
+}
+
+.navbar .dropdown-menu.show {
+    animation: ap-dropdown-in 0.2s var(--ap-ease);
+}
+
+@keyframes ap-dropdown-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.navbar .dropdown-item {
+    transition: background-color 0.15s var(--ap-ease), color 0.15s var(--ap-ease),
+                padding-left 0.2s var(--ap-ease), box-shadow 0.15s var(--ap-ease);
+}
+
+.navbar .dropdown-item:hover,
+.navbar .dropdown-item:focus-visible {
+    color: var(--ap-accent);
+    background-color: rgba(41, 128, 185, 0.1);
+    box-shadow: inset 3px 0 0 var(--ap-accent);
+    padding-left: 1.35rem;
+}
+
+[data-bs-theme="dark"] .navbar .dropdown-item:hover,
+[data-bs-theme="dark"] .navbar .dropdown-item:focus-visible {
+    color: var(--ap-accent-light);
+    background-color: rgba(93, 173, 226, 0.12);
+}
+
+/* ==========================================================================
    Site footer
    ========================================================================== */
 
 .site-footer {
-    --footer-accent: #2980b9; /* matches the theme-color meta tag */
     color: rgba(255, 255, 255, 0.65);
     font-size: 0.95rem;
-    border-top: 3px solid var(--footer-accent);
+    border-top: 3px solid var(--ap-accent);
 }
 
 .site-footer a {
     color: rgba(255, 255, 255, 0.75);
     text-decoration: none;
-    transition: color 0.15s ease-in-out;
+    transition: color 0.2s var(--ap-ease);
 }
 
 .site-footer a:hover,
 .site-footer a:focus-visible {
-    color: #fff;
-    text-decoration: underline;
+    color: var(--ap-accent-light);
 }
 
 .footer-logo {
     max-height: 60px;
     height: auto;
+    transition: transform 0.25s var(--ap-ease), filter 0.25s var(--ap-ease);
+}
+
+.site-footer a:hover .footer-logo,
+.site-footer a:focus-visible .footer-logo {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 6px rgba(93, 173, 226, 0.45));
 }
 
 .footer-text {
@@ -118,38 +266,99 @@ html {
 }
 
 .footer-heading {
+    position: relative;
     color: #fff;
     font-size: 0.85rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+    padding-bottom: 0.6rem;
     margin-bottom: 1rem;
+}
+
+/* short accent bar under each column heading */
+.footer-heading::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 1.75rem;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--ap-accent);
+    transition: width 0.3s var(--ap-ease);
+}
+
+.site-footer nav:hover .footer-heading::after,
+.site-footer nav:focus-within .footer-heading::after {
+    width: 3rem;
 }
 
 .footer-links li + li {
     margin-top: 0.5rem;
 }
 
+/* links nudge right and gain a chevron on hover */
+.footer-links a {
+    display: inline-block;
+    transition: color 0.2s var(--ap-ease), transform 0.2s var(--ap-ease);
+}
+
+.footer-links a::before {
+    content: "\203A"; /* › */
+    display: inline-block;
+    width: 0;
+    opacity: 0;
+    overflow: hidden;
+    vertical-align: bottom;
+    transition: width 0.2s var(--ap-ease), opacity 0.2s var(--ap-ease);
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+    transform: translateX(2px);
+}
+
+.footer-links a:hover::before,
+.footer-links a:focus-visible::before {
+    width: 0.75em;
+    opacity: 1;
+}
+
 .footer-social .list-inline-item:not(:last-child) {
     margin-right: 0.35rem;
 }
 
+/* social icons lift and take on their network's colour */
 .footer-social a {
+    --social-color: var(--ap-accent);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.08);
     font-size: 1.05rem;
-    transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+    transition: background 0.2s var(--ap-ease), color 0.2s var(--ap-ease),
+                transform 0.2s var(--ap-ease), box-shadow 0.2s var(--ap-ease);
 }
 
 .footer-social a:hover,
 .footer-social a:focus-visible {
-    background-color: var(--footer-accent);
-    text-decoration: none;
+    color: #fff;
+    background: var(--social-color);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.footer-social .social-discord   { --social-color: #5865f2; }
+.footer-social .social-github    { --social-color: #6e5494; }
+.footer-social .social-facebook  { --social-color: #1877f2; }
+.footer-social .social-x         { --social-color: #000; }
+.footer-social .social-youtube   { --social-color: #ff0000; }
+.footer-social .social-instagram {
+    --social-color: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
 }
 
 .footer-bottom {
@@ -161,6 +370,33 @@ html {
 .footer-bottom .footer-top-link {
     white-space: nowrap;
 }
+
+.footer-top-link .bi {
+    display: inline-block;
+    transition: transform 0.2s var(--ap-ease);
+}
+
+.footer-top-link:hover .bi,
+.footer-top-link:focus-visible .bi {
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   Respect users who ask for less motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    header *,
+    .site-footer *,
+    .site-footer *::before,
+    .site-footer *::after,
+    header *::before,
+    header *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
 /* Make dropdown menu appear on hover */
 /* .navbar-nav li:hover .dropdown-menu {
     display: block;
